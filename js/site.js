@@ -11,7 +11,7 @@ const LC = {
     { href: 'marknadsforing.html', label: 'Marknadsföring' },
     { href: 'ai.html', label: 'AI för företag' },
     { href: 'produktion.html', label: 'Musik' },
-    { href: '#kontakt', label: 'Kontakt' }
+    { href: 'kontakt.html', label: 'Kontakt' }
   ]
 };
 
@@ -55,30 +55,33 @@ const LC = {
           <p class="lc-foot-eyebrow">Kontakt</p>
           <p class="lc-foot-big lc-split" data-split>Ska ert företag synas? <em>Låt oss få det att lysa.</em></p>
         </div>
-        <a class="lc-btn is-solid" href="mailto:${LC.email}" data-magnetic data-cursor="Mejla">Boka gratis samtal <span class="arr">→</span></a>
+        <div class="lc-foot-cta"><a class="lc-btn is-solid" href="kontakt.html" data-magnetic data-cursor="Skriv">Kontakta oss <span class="arr">→</span></a><a class="lc-foot-mail" href="mailto:${LC.email}">${LC.email}</a></div>
       </div>
-      <form class="lc-form" action="https://formsubmit.co/${LC.email}" method="POST" data-reveal>
-        <input type="hidden" name="_subject" value="Ny förfrågan via luceracollective.com">
-        <input type="hidden" name="_next" value="https://luceracollective.com/tack.html">
-        <input type="hidden" name="_template" value="table">
-        <label><span>Namn</span><input name="namn" required autocomplete="name"></label>
-        <label><span>E-post</span><input type="email" name="email" required autocomplete="email"></label>
-        <label><span>Företag <small>(valfritt)</small></span><input name="foretag" autocomplete="organization"></label>
-        <label><span>Det gäller</span><select name="galler">
-          <option>Marknadsföring</option><option>Hemsida</option><option>AI-start</option><option>Musik</option><option>Annat</option></select></label>
-        <label class="wide"><span>Berätta kort</span><textarea name="meddelande" rows="3" required></textarea></label>
-        <div class="wide lc-form-foot"><small>Vi svarar inom två arbetsdagar. Läs hur vi hanterar uppgifter i vår <a href="privacy.html">integritetspolicy</a>.</small>
-          <button class="lc-btn is-solid" type="submit">Skicka <span class="arr">→</span></button></div>
-      </form>
       <div class="lc-foot-grid">
         <div><h4>Studio</h4><span>Lucera Collective</span><span class="lc-live" style="display:flex">Sverige · <span data-clock></span></span></div>
         <div><h4>Sidor</h4><a href="marknadsforing.html">Marknadsföring</a><a href="ai.html">AI för företag</a><a href="produktion.html">Musik</a><a href="blueprint.html">Blueprint</a></div>
-        <div><h4>Följ</h4><a href="${LC.instagram}" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:${LC.email}">E-post</a></div>
+        <div><h4>Följ</h4><a href="${LC.instagram}" target="_blank" rel="noopener">Instagram ↗</a><a href="kontakt.html">Kontakt</a></div>
         <div><h4>Konto</h4><a href="konto.html">Mitt konto</a><a href="privacy.html">Integritet</a><a href="terms.html">Villkor</a></div>
       </div>
       <div class="lc-foot-base"><span>© ${new Date().getFullYear()} Lucera Collective. Alla rättigheter förbehållna.</span><a href="#top" data-top>Till toppen ↑</a></div>
     </footer>`;
   if (!d.getElementById('main')) { const m = d.querySelector('main, .page-head, section'); if (m) m.id = m.id || 'main'; }
+
+
+  /* ---------- Kontaktformulär: öppnar besökarens mejl med allt ifyllt ---------- */
+  d.querySelectorAll('form[data-mailto]').forEach(form => {
+    const pre = new URLSearchParams(location.search).get('galler');
+    if (pre && form.galler) [...form.galler.options].forEach(o => { if (o.value === pre) o.selected = true; });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
+      const subject = `Förfrågan: ${v('galler')} – ${v('namn')}${v('foretag') ? ' (' + v('foretag') + ')' : ''}`;
+      const body = [`Namn: ${v('namn')}`, `E-post: ${v('email')}`, v('foretag') && `Företag: ${v('foretag')}`, v('telefon') && `Telefon: ${v('telefon')}`, `Det gäller: ${v('galler')}`, '\n' + v('meddelande')].filter(Boolean).join('\n');
+      (window.LC_go || ((u) => { location.href = u; }))(`mailto:${LC.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+      const done = form.querySelector('[data-done]'); if (done) done.hidden = false;
+    });
+  });
 
   /* ---------- Meny ---------- */
   const menu = d.getElementById('lc-menu'), burger = d.querySelector('.lc-burger');

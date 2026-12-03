@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Lucera Collective</title>
+  <meta name="description" content="Berätta vad ni behöver – marknadsföring, hemsida, AI-start eller musik. Svar inom två arbetsdagar.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:image" content="https://luceracollective.com/images/og.jpg">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .contact { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .card { padding: clamp(22px, 3vw, 32px); border: 1px solid var(--lc-line); border-radius: 20px; background: rgba(19,17,15,.6); }
+    .info { display: grid; gap: 22px; }
+    .info h3 { margin: 0 0 6px; color: var(--lc-ink); font: 500 .72rem/1 var(--lc-sans); letter-spacing: .25em; text-transform: uppercase; }
+    .info p { margin: 0; color: var(--lc-muted); font-size: .95rem; }
+    .info a { color: var(--lc-ink); text-decoration: none; overflow-wrap: anywhere; } .info a:hover { color: var(--lc-gold); }
+    .note { margin: 0 0 22px; color: var(--lc-muted); font-size: .9rem; }
+    .lc-foot-top { display: none; } .lc-foot-grid { margin-top: 0; border-top: 0; padding-top: 0; }
+    @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="lc-page">
+  <main id="main">
+    <header class="lc-hero">
+      <div class="lc-wrap" style="padding:0;width:100%">
+        <p class="lc-eyebrow">Kontakt</p>
+        <h1 data-split>Berätta vad ni <em>behöver</em></h1>
+        <p data-reveal>Svar inom två arbetsdagar. Första samtalet är gratis.</p>
+      </div>
+    </header>
+
+    <section class="lc-sec lc-wrap" style="padding-top:0">
+      <div class="contact">
+        <div class="card" data-reveal>
+          <p class="note">När du trycker Skicka öppnas ditt mejlprogram med allt ifyllt – tryck bara Skicka där.</p>
+          <form class="lc-form" data-mailto novalidate>
+            <label><span>Namn</span><input name="namn" required autocomplete="name"></label>
+            <label><span>E-post</span><input type="email" name="email" required autocomplete="email"></label>
+            <label><span>Företag <small>(valfritt)</small></span><input name="foretag" autocomplete="organization"></label>
+            <label><span>Telefon <small>(valfritt)</small></span><input type="tel" name="telefon" autocomplete="tel"></label>
+            <label class="wide"><span>Det gäller</span><select name="galler">
+              <option>Marknadsföring</option><option>Hemsida</option><option>AI-start</option><option>Musik</option><option>Blueprint</option><option>Annat</option></select></label>
+            <label class="wide"><span>Berätta kort</span><textarea name="meddelande" rows="4" required placeholder="Vad gör ni, och vad vill ni uppnå?"></textarea></label>
+            <div class="wide lc-form-foot"><small>Läs hur vi hanterar uppgifter i vår <a href="privacy.html">integritetspolicy</a>.</small>
+              <button class="lc-btn is-solid" type="submit">Skicka <span class="arr">→</span></button></div>
+            <p class="lc-done" data-done hidden>Öppnades inget mejl? Skriv direkt till <a href="mailto:zebastian@luceracollective.com">zebastian@luceracollective.com</a>.</p>
+          </form>
+        </div>
+        <aside class="info" data-reveal style="--d:.1s">
+          <div><h3>E-post</h3><p><a href="mailto:zebastian@luceracollective.com">zebastian@luceracollective.com</a></p></div>
+          <div><h3>Instagram</h3><p><a href="https://www.instagram.com/luceracollective" target="_blank" rel="noopener">@luceracollective ↗</a></p></div>
+          <div><h3>Gratis samtal</h3><p>30 minuter om er verksamhet och vart ni vill. Vi föreslår tid via mejl.</p></div>
+          <div><h3>Studio</h3><p class="lc-live">Sverige · <span data-clock></span></p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-lc-footer></div>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-start för småföretag – Lucera Collective</title>
+  <meta name="description" content="Kom igång med AI på en dag. Workshop för hela teamet och en egen AI-assistent som skriver i er ton.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:image" content="https://luceracollective.com/images/og.jpg">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .chat { max-width: 520px; margin-top: 26px; display: grid; gap: 10px; }
+    .msg { padding: 14px 18px; border-radius: 18px; font-size: .95rem; max-width: 88%; opacity: 0; transform: translateY(10px); transition: .6s var(--lc-ease); }
+    .msg.show { opacity: 1; transform: none; }
+    .msg.me { justify-self: end; background: var(--lc-gold); color: #140d06; border-bottom-right-radius: 4px; }
+    .msg.ai { background: #1a1612; border: 1px solid var(--lc-line); border-bottom-left-radius: 4px; }
+    .msg.ai .typing::after { content: '▍'; animation: blink 1s steps(2) infinite; color: var(--lc-gold); } @keyframes blink { 50% { opacity: 0; } }
+    .gets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .get { padding: 20px 22px; border: 1px solid var(--lc-line); border-radius: 20px; background: rgba(19,17,15,.6); }
+    .get h3 { margin: 0 0 6px; font: 500 1.15rem/1.2 var(--lc-display); }
+    .get p { margin: 0; color: var(--lc-muted); font-size: .9rem; }
+    .offer { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 22px; border: 1px solid rgba(226,166,80,.5);
+      background: radial-gradient(circle at 85% 15%, rgba(226,166,80,.25), transparent 45%), linear-gradient(135deg, #1b140d, #0f0d0b 60%); }
+    .offer h2 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.08; }
+    .offer .price { font: 500 clamp(2rem, 4.4vw, 3rem)/1 var(--lc-display); color: var(--lc-gold-hi); }
+    .offer .price small { font: 400 .9rem var(--lc-sans); color: var(--lc-muted); }
+    .offer .pilot { margin: 14px 0 26px; padding: 12px 16px; border: 1px dashed rgba(226,166,80,.5); border-radius: 12px; font-size: .92rem; }
+    .offer .pilot strong { color: var(--lc-gold-hi); font-weight: 500; }
+    .lc-faq { max-width: 760px; }
+    @media (max-width: 860px) { .gets, .offer { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="lc-page">
+  <main id="main">
+    <header class="lc-hero">
+      <div class="lc-wrap" style="padding:0;width:100%">
+        <p class="lc-eyebrow">AI-start för småföretag</p>
+        <h1 data-split>AI som jobbar <em>för er</em> – från dag ett</h1>
+        <p data-reveal>En workshop för hela teamet och en egen AI-assistent som skriver inlägg, mejl och offerter i er ton.</p>
+        <div class="chat" id="chat" aria-hidden="true">
+          <div class="msg me">Skriv ett Instagram-inlägg om vår julmeny</div>
+          <div class="msg ai"><span class="typing" data-text="Julbordet är dukat 🎄 Tre rätter, lokala råvaror och glögg som värmer. Boka bord i länken – platserna går fort!"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="lc-sec lc-wrap">
+      <div class="lc-sec-head"><h2 data-split>Det här <em>får ni</em></h2><p data-reveal>Ingen teknik att installera. Ni använder verktyg som redan finns – på rätt sätt.</p></div>
+      <div class="gets">
+        <div class="get" data-reveal><h3>Workshop, 3 timmar</h3><p>På plats eller online. Vad AI kan göra för just er – och vad ni inte ska använda den till.</p></div>
+        <div class="get" data-reveal style="--d:.1s"><h3>Er egen AI-assistent</h3><p>Inställd på er ton, era tjänster och era vanliga frågor.</p></div>
+        <div class="get" data-reveal><h3>Promptbibliotek</h3><p>Färdiga mallar för inlägg, nyhetsbrev, kundsvar och offerter.</p></div>
+        <div class="get" data-reveal style="--d:.1s"><h3>Enkla AI-regler</h3><p>En sida om vad som får och inte får klistras in – så att kunddata stannar säker.</p></div>
+      </div>
+    </section>
+
+    <section class="lc-sec lc-wrap" style="padding-top:0">
+      <div class="offer" data-reveal>
+        <div>
+          <p class="lc-eyebrow">Pris</p>
+          <h2>En dag. Sedan <em>sparar ni tid</em> varje vecka.</h2>
+        </div>
+        <div>
+          <div class="price">7 900 kr <small>exkl. moms</small></div>
+          <p class="pilot"><strong>Pilotpris 4 900 kr</strong> för de tre första företagen – mot att ni berättar vad ni tyckte.</p>
+          <a class="lc-btn is-solid" href="mailto:zebastian@luceracollective.com?subject=AI-start" data-magnetic>Boka AI-start <span class="arr">→</span></a>
+          <p class="lc-note">Inkl. 30 dagars support. Uppföljning varje månad finns som tillval.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lc-sec lc-wrap lc-faq" style="padding-top:0">
+      <details><summary>Vi kan ingenting om AI. Passar det oss?</summary><p>Ja, det är precis för er. Vi börjar från noll och utgår från ert vardagsjobb.</p></details>
+      <details><summary>Vad kostar verktygen?</summary><p>Ofta inget eller några hundralappar i månaden. Vi rekommenderar bara det ni faktiskt behöver.</p></details>
+      <details><summary>Är det säkert för våra kunduppgifter?</summary><p>Vi går igenom vad som aldrig ska in i ett AI-verktyg och sätter upp enkla regler för teamet.</p></details>
+    </section>
+  </main>
+
+  <div data-lc-footer></div>
+  <script src="js/site.js"></script>
+  <script>
+    { // Chattdemon i toppen
+      const msgs = [...document.querySelectorAll('#chat .msg')], t = document.querySelector('#chat .typing');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => msgs[0].classList.add('show'), 600);
+      setTimeout(() => {
+        msgs[1].classList.add('show');
+        const full = t.dataset.text; let i = 0;
+        if (reduce) { t.textContent = full; return; }
+        const iv = setInterval(() => { t.textContent = full.slice(0, ++i); if (i >= full.length) { clearInterval(iv); t.classList.remove('typing'); } }, 28);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

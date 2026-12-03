@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tack – Lucera Collective</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .thanks { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 120px var(--lc-pad) 60px; background: radial-gradient(ellipse at 50% 35%, #2a1c10 0%, var(--lc-bg) 60%); }
+    .thanks img { width: 90px; margin: 0 auto 30px; display: block; animation: turn 6s var(--lc-ease) infinite; }
+    @keyframes turn { 50% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+    .thanks h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1; }
+    .thanks p { max-width: 460px; margin: 22px auto 36px; color: var(--lc-muted); font-size: 1.1rem; }
+  </style>
+</head>
+<body class="lc-page">
+  <main id="main" class="thanks">
+    <div>
+      <img src="images/lucera-emblem.webp" alt="">
+      <h1 data-split>Tack! <em>Vi hörs snart.</em></h1>
+      <p data-reveal>Ditt meddelande har kommit fram. Du får svar inom två arbetsdagar.</p>
+      <a class="lc-btn is-solid" href="index.html" data-magnetic>Till startsidan <span class="arr">→</span></a>
+    </div>
+  </main>
+  <script src="js/site.js"></script>
+</body>
+</html>

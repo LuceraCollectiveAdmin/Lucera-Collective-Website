@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marknadsföring och hemsidor för småföretag – Lucera Collective</title>
+  <meta name="description" content="Hemsidor, sociala medier, annonser och AI för småföretag. Fasta priser och en kontaktperson.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:image" content="https://luceracollective.com/images/og.jpg">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .stat { padding: 20px 22px; border: 1px solid var(--lc-line); border-radius: 20px; background: rgba(19,17,15,.6); }
+    .stat b { display: block; font: 500 clamp(1.9rem, 3.6vw, 2.6rem)/1 var(--lc-display); color: var(--lc-gold-hi); margin-bottom: 8px; }
+    .stat span { color: var(--lc-muted); font-size: .88rem; }
+    .src { margin-top: 16px; color: var(--lc-muted); font-size: .78rem; }
+    .src a { color: var(--lc-muted); }
+    .lc-rows a { text-decoration: none; }
+    .lc-rows li { transition: background .4s; } .lc-rows li:hover { background: linear-gradient(90deg, rgba(226,166,80,.08), transparent 70%); }
+    .group-label { margin: 0 0 18px; color: var(--lc-ink); font: 500 .78rem/1 var(--lc-sans); letter-spacing: .25em; text-transform: uppercase; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 32px; }
+    .lc-plan .addon { margin: -10px 0 16px; color: var(--lc-muted); font-size: .82rem; }
+    .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: f; }
+    .flow div { counter-increment: f; padding: 18px 4px 0; border-top: 1px solid var(--lc-gold); }
+    .flow div::before { content: counter(f, decimal-leading-zero); color: var(--lc-gold); font: 500 .8rem/1 var(--lc-sans); letter-spacing: .2em; }
+    .flow h3 { margin: 10px 0 6px; font: 500 1.15rem/1.2 var(--lc-display); }
+    .flow p { margin: 0; color: var(--lc-muted); font-size: .95rem; }
+    .lc-faq { max-width: 760px; }
+    @media (max-width: 860px) { .stats, .two, .flow { grid-template-columns: 1fr; } .stat { display: flex; align-items: baseline; gap: 14px; } .stat b { margin: 0; flex: none; } }
+  </style>
+</head>
+<body class="lc-page">
+  <main id="main">
+    <header class="lc-hero">
+      <div class="lc-wrap" style="padding:0;width:100%">
+        <p class="lc-eyebrow">För småföretag</p>
+        <h1 data-split>Marknadsföring som ger <em>kunder</em></h1>
+        <p data-reveal>Hemsida, sociala medier, annonser och AI – med fasta priser och en kontaktperson hela vägen.</p>
+        <div class="hero-actions" data-reveal style="--d:.15s">
+          <a class="lc-btn is-solid" href="#paket" data-magnetic>Se paketen <span class="arr">↓</span></a>
+          <a class="lc-btn" href="mailto:zebastian@luceracollective.com?subject=Gratis%20samtal" data-magnetic>Boka ett gratis samtal</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="lc-sec lc-wrap">
+      <div class="lc-sec-head"><h2 data-split>Det många <em>fastnar</em> på</h2><p data-reveal>Det handlar sällan om vilja. Det handlar om tid och kunskap.</p></div>
+      <div class="stats">
+        <div class="stat" data-reveal><b>45 %</b><span>av svenska småföretagare saknar egen hemsida.</span></div>
+        <div class="stat" data-reveal style="--d:.1s"><b>75 %</b><span>av företagen som funderat på AI avstod – de saknade kunskapen.</span></div>
+        <div class="stat" data-reveal style="--d:.2s"><b>31 %</b><span>av små företag använder AI. Bland stora är det 72 %.</span></div>
+      </div>
+      <p class="src">Källor: YouGov för STRATO (2025), <a href="https://www.scb.se/pressmeddelande/storre-foretag-anvander-ai-mer/" target="_blank" rel="noopener">SCB (2025)</a>.</p>
+    </section>
+
+    <section class="lc-sec lc-wrap" style="padding-top:0">
+      <p class="lc-eyebrow">Det vi gör</p>
+      <ul class="lc-rows">
+        <li data-reveal><span class="n">01</span><h3>Hemsidor</h3><p>Snabba, mobilanpassade och lätta att hitta på Google.</p></li>
+        <li data-reveal><span class="n">02</span><h3>Sociala medier</h3><p>Inlägg och klipp varje månad, så att ni syns utan att lägga kvällarna på det.</p></li>
+        <li data-reveal><span class="n">03</span><h3>Annonser</h3><p>Meta och Google, mätt i förfrågningar – inte i klick.</p></li>
+        <li data-reveal><a href="ai.html" data-cursor="Läs mer" style="display:contents"><span class="n">04</span><h3>AI för företag →</h3><p>Kom igång med AI på en dag, med en assistent som skriver som ni.</p></a></li>
+      </ul>
+    </section>
+
+    <section class="lc-sec lc-wrap" id="paket" style="padding-top:0;scroll-margin-top:60px">
+      <div class="lc-sec-head"><h2 data-split>Paket &amp; <em>priser</em></h2><p data-reveal>Alla priser exkl. moms. Vi tar bara ett fåtal månadskunder åt gången.</p></div>
+
+      <p class="group-label">Kom igång</p>
+      <div class="two">
+        <div class="lc-plan" data-reveal>
+          <h3>AI-start</h3><p class="for">Workshop och en egen AI-assistent i er ton.</p>
+          <div class="price">7 900 kr <small>engångs</small></div>
+          <ul><li>3 timmar med hela teamet</li><li>Färdig AI-assistent för inlägg, mejl och offerter</li><li>30 dagars support</li></ul>
+          <a class="lc-btn" href="ai.html">Läs mer</a>
+        </div>
+        <div class="lc-plan" data-reveal style="--d:.1s">
+          <h3>Hemsida</h3><p class="for">För er som saknar hemsida eller har en gammal.</p>
+          <div class="price">14 900 kr <small>engångs</small></div>
+          <ul><li>3–5 sidor, mobilanpassad</li><li>Grund-SEO och Google-profil</li><li>Kontaktformulär och statistik</li></ul>
+          <p class="addon">Valfritt: skötsel 495 kr/mån.</p>
+          <a class="lc-btn" href="mailto:zebastian@luceracollective.com?subject=Hemsida">Få en offert</a>
+        </div>
+      </div>
+
+      <p class="group-label">Väx varje månad</p>
+      <div class="lc-plans">
+        <div class="lc-plan" data-reveal>
+          <h3>Synlig</h3><p class="for">Syns där kunderna redan finns.</p>
+          <div class="price">4 900 kr <small>/ mån</small></div>
+          <ul><li>8 inlägg eller klipp i månaden</li><li>Google-profil som sköts</li><li>Månadsrapport på en sida</li></ul>
+          <a class="lc-btn" href="mailto:zebastian@luceracollective.com?subject=Synlig">Välj Synlig</a>
+        </div>
+        <div class="lc-plan" data-reveal style="--d:.1s">
+          <h3>Kundflöde</h3><p class="for">Annonser som ger förfrågningar.</p>
+          <div class="price">3 900 kr <small>/ mån</small></div>
+          <ul><li>Meta- och/eller Google-annonser</li><li>Landningssida och mätning</li><li>Kostnad per förfrågan varje månad</li></ul>
+          <p class="addon">Uppstart 3 900 kr. Annonsbudget tillkommer.</p>
+          <a class="lc-btn" href="mailto:zebastian@luceracollective.com?subject=Kundfl%C3%B6de">Välj Kundflöde</a>
+        </div>
+        <div class="lc-plan featured" data-reveal style="--d:.2s">
+          <span class="tag">Bäst värde</span>
+          <h3>Tillväxt</h3><p class="for">Synlig och Kundflöde tillsammans.</p>
+          <div class="price">7 900 kr <small>/ mån</small></div>
+          <ul><li>Allt i Synlig och Kundflöde</li><li>Ingen uppstartsavgift</li><li>Ett strategimöte i månaden</li></ul>
+          <a class="lc-btn is-solid" href="mailto:zebastian@luceracollective.com?subject=Tillv%C3%A4xt">Välj Tillväxt</a>
+        </div>
+      </div>
+      <p class="lc-note">Månadspaketen har 3 månaders bindning, sedan löpande med 1 månads uppsägning.</p>
+    </section>
+
+    <section class="lc-sec lc-wrap" style="padding-top:0">
+      <p class="lc-eyebrow">Så går det till</p>
+      <div class="flow">
+        <div data-reveal><h3>Gratis samtal</h3><p>30 minuter om er verksamhet och vart ni vill.</p></div>
+        <div data-reveal style="--d:.1s"><h3>Plan och fast pris</h3><p>Ni får ett förslag i skrift innan något börjar.</p></div>
+        <div data-reveal style="--d:.2s"><h3>Vi levererar</h3><p>Ni följer resultatet i en kort rapport varje månad.</p></div>
+      </div>
+    </section>
+
+    <section class="lc-sec lc-wrap lc-faq" style="padding-top:0">
+      <details><summary>Ingår annonsbudgeten?</summary><p>Nej. Den betalar ni direkt till Meta eller Google, så ni ser exakt vart pengarna går.</p></details>
+      <details><summary>Vem äger hemsidan?</summary><p>Ni. Domän, texter och bilder är era, även om vi slutar samarbeta.</p></details>
+      <details><summary>Hur snabbt kan vi börja?</summary><p>Oftast inom två veckor efter samtalet.</p></details>
+    </section>
+  </main>
+
+  <div data-lc-footer></div>
+  <script src="js/site.js"></script>
+</body>
+</html>

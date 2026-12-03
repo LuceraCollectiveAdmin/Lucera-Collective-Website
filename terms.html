@@ -5,17 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Villkor | Lucera Collective</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #131316; --text: #ece6df; --muted: #a39b91; --gold: #e0954a; --border: rgba(224,149,74,.25); }
+    :root { --bg: #0b0a09; --text: #ece6df; --muted: #a39b91; --gold: #e0954a; --border: rgba(224,149,74,.25); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', system-ui, sans-serif; font-weight: 300; background: var(--bg); color: var(--text); line-height: 1.8; }
     a { color: var(--gold); text-decoration: none; }
-    header { border-bottom: 1px solid var(--border); }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; }
-    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; letter-spacing: .08em; }
-    .back { color: var(--muted); font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; }
-    .back:hover { color: var(--gold); }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
     main { padding: 80px 0; }
     .eyebrow { color: var(--gold); letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; margin-bottom: 14px; }
@@ -25,92 +20,59 @@
     p, li { color: var(--muted); }
     ul { padding-left: 20px; margin-top: 8px; }
     li + li { margin-top: 6px; }
-    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: .85rem; text-align: center; }
 
-    /* ===== Side menu ===== */
-    .topbar { position: fixed; top: 0; left: 0; right: 0; height: 70px; z-index: 40; display: flex; align-items: center; padding: 0 20px; background: rgba(14,13,12,.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(224,149,74,.25); transition: background .3s, border-color .3s; }
-    .topbar.over-hero { background: transparent; backdrop-filter: none; border-color: transparent; }
-    .topbar.over-hero.scrolled { background: rgba(14,13,12,.92); backdrop-filter: blur(10px); border-color: rgba(224,149,74,.25); }
-    .topbar .brand { position: absolute; left: 50%; transform: translateX(-50%); font-family: 'Cormorant Garamond', serif; color: #e0954a; font-size: 1.6rem; letter-spacing: .08em; text-decoration: none; }
-    .burger { position: relative; z-index: 60; width: 44px; height: 44px; margin-left: -8px; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
-    .burger span { display: block; width: 26px; height: 1.5px; background: #e0954a; transition: transform .35s, opacity .25s; }
-    body.menu-open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-    body.menu-open .burger span:nth-child(2) { opacity: 0; }
-    body.menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-    .menu-overlay { position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .35s; }
-    body.menu-open .menu-overlay { opacity: 1; pointer-events: auto; }
-    .drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; width: min(340px, 85vw); background: #131316; border-right: 1px solid rgba(224,149,74,.25); padding: 100px 36px 36px; display: flex; flex-direction: column; transform: translateX(-100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); overflow-y: auto; }
-    body.menu-open .drawer { transform: translateX(0); }
-    body.menu-open { overflow: hidden; }
-    body.menu-open .topbar { z-index: 55; background: transparent; backdrop-filter: none; border-color: transparent; }
-    body.menu-open .topbar .brand { opacity: 0; }
-    .drawer-label { color: #e0954a; letter-spacing: .3em; text-transform: uppercase; font-size: .75rem; margin-bottom: 18px; }
-    .drawer ul { list-style: none; }
-    .drawer li a { display: block; padding: 10px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; color: #ece6df; text-decoration: none; transition: color .2s, padding-left .25s; }
-    .drawer li a:hover, .drawer li a.active { color: #e0954a; padding-left: 8px; }
-    .drawer-foot { margin-top: auto; padding-top: 32px; border-top: 1px solid rgba(224,149,74,.2); display: flex; flex-direction: column; gap: 10px; font-size: .9rem; }
-    .drawer-foot a { color: #a39b91; text-decoration: none; }
-    .drawer-foot a:hover { color: #e0954a; }
-    .drawer-legal { display: flex; gap: 18px; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; margin-top: 8px; }
     main.wrap { padding-top: 150px; }
   </style>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <div class="topbar" id="nav">
-    <button class="burger" aria-label="Öppna menyn" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-    <a href="index.html" class="brand">LUCERA</a>
-  </div>
-  <div class="menu-overlay"></div>
-  <aside class="drawer" id="drawer" aria-label="Meny">
-    <p class="drawer-label">Meny</p>
-    <ul>
-      <li><a href="index.html">Hem</a></li>
-      <li><a href="index.html#about">Om oss</a></li>
-      <li><a href="index.html#services">Tjänster</a></li>
-      <li><a href="produktion.html">Produktion</a></li>
-      <li><a href="artists.html">Artister</a></li>
-      <li><a href="blueprint.html">Blueprint</a></li>
-      <li><a href="index.html#contact">Kontakt</a></li>
-      <li><a href="konto.html">Mitt konto</a></li>
-    </ul>
-    <div class="drawer-foot">
-      <a href="mailto:zebastian@luceracollective.com">zebastian@luceracollective.com</a>
-      <a href="https://www.instagram.com/luceracollective" target="_blank" rel="noopener">Instagram</a>
-      <div class="drawer-legal"><a href="privacy.html">Integritet</a><a href="terms.html">Villkor</a></div>
-    </div>
-  </aside>
   <main class="wrap">
     <p class="eyebrow">Juridik</p>
     <h1>Villkor</h1>
-    <p class="updated">Senast uppdaterad: november 2026</p>
+    <p class="updated">Senast uppdaterad: december 2026</p>
 
     <h2>Om villkoren</h2>
-    <p>De här villkoren gäller när du använder Lucera Collectives webbplats och när du köper våra digitala produkter och medlemskap. Genom att använda webbplatsen eller göra ett köp godkänner du villkoren.</p>
+    <p>De här villkoren gäller när du använder Lucera Collectives webbplats och när du köper våra digitala produkter, medlemskap och tjänster. Genom att använda webbplatsen eller göra ett köp godkänner du villkoren. För företag gäller också avsnittet <a href="#foretag">Tjänster för företag</a>.</p>
 
     <h2>Innehåll och upphovsrätt</h2>
     <p>Allt innehåll på webbplatsen och i våra produkter – text, bilder, logotyper, musik, video och Indie Artist Blueprint – tillhör Lucera Collective eller våra samarbetspartners, om inget annat anges. Du får inte kopiera, sprida eller använda det kommersiellt utan vårt skriftliga tillstånd. Blueprint är för ditt personliga bruk och får inte delas vidare.</p>
 
     <h2>Priser och betalning</h2>
-    <p>Alla priser anges i svenska kronor inklusive moms. Betalningen sköts av vår betalpartner Stripe. Ditt konto skapas när du gör din första beställning.</p>
+    <p>Priser för privatpersoner – Blueprint, medlemskap och musiktjänster – anges i svenska kronor inklusive moms. Priser för företagstjänster – marknadsföring, hemsidor och AI-start – anges exklusive moms. Blueprint och medlemskap betalas via vår betalpartner Stripe, och ditt konto skapas när du gör din första beställning. Musik- och företagstjänster faktureras.</p>
 
     <h2>Blueprint (engångsköp)</h2>
     <p>Blueprint är digitalt innehåll som du får tillgång till direkt efter köpet. Enligt distansavtalslagen har du normalt 14 dagars ångerrätt, men den gäller inte digitalt innehåll som levereras direkt om du har godkänt att leveransen börjar och att ångerrätten därmed upphör. Det godkännandet ger du i samband med köpet.</p>
 
     <h2>Medlemskap och prenumerationer</h2>
-    <p>Gäller Community, Partner, Releaseklubben och Contentklubben.</p>
+    <p>Gäller Community och Partner.</p>
     <ul>
       <li>Medlemskapen betalas i förskott månadsvis och förnyas automatiskt varje månad.</li>
-      <li>Releaseklubben och Contentklubben har tre månaders bindningstid. Därefter kan du avsluta när som helst.</li>
-      <li>Utan bindningstid, eller när den har löpt ut, kan du avsluta när som helst under Mitt konto. Medlemskapet gäller då perioden ut och du debiteras inte igen.</li>
+      <li>Du kan avsluta när som helst under Mitt konto. Medlemskapet gäller då perioden ut och du debiteras inte igen.</li>
       <li>Du har 14 dagars ångerrätt från köpet. Om du har bett oss att börja leverera tjänsten under ångerfristen kan du behöva betala för den del som redan levererats.</li>
       <li>Vi meddelar dig i god tid via e-post innan vi ändrar priset på ett pågående medlemskap. Grundarpriset gäller så länge du är medlem utan uppehåll.</li>
     </ul>
 
     <h2>Information på webbplatsen</h2>
-    <p>Informationen på webbplatsen och i Blueprint är allmän och inte juridisk, ekonomisk eller skattemässig rådgivning. Vi strävar efter att den ska vara korrekt och aktuell men kan inte garantera det, och vi kan inte lova några särskilda resultat för din musik.</p>
+    <p>Informationen på webbplatsen och i Blueprint är allmän och inte juridisk, ekonomisk eller skattemässig rådgivning. Vi strävar efter att den ska vara korrekt och aktuell men kan inte garantera det, och vi kan inte lova några särskilda resultat – varken för din musik eller ditt företag.</p>
 
     <h2>Projekt och avtal</h2>
-    <p>Arbete vi gör åt dig utöver paketen, till exempel produktion eller kampanjer, regleras i ett separat avtal eller en offert. Det avtalet gäller då för projektet.</p>
+    <p>Musiktjänster (mix, produktion, bild) bekräftas skriftligt innan vi börjar. Hälften av priset betalas i förskott och resten vid leverans. Arbete utöver paketen regleras i en separat offert eller ett avtal, som då gäller för projektet.</p>
+
+    <h2 id="foretag">Tjänster för företag</h2>
+    <p>Gäller marknadsföring (Synlig, Kundflöde, Tillväxt), hemsidor och AI-start när du köper i egenskap av företag. Konsumentlagstiftningen och ångerrätten gäller inte för sådana köp.</p>
+    <ul>
+      <li><strong>Avtal.</strong> Uppdraget bekräftas skriftligt, till exempel via e-post, med pris och vad som ingår. Den bekräftelsen gäller före dessa villkor om de skiljer sig åt.</li>
+      <li><strong>Betalning.</strong> Vi fakturerar med 20 dagars betalningsvillkor. Engångstjänster faktureras till hälften vid start och resten vid leverans. Månadspaket faktureras i förskott varje månad.</li>
+      <li><strong>Bindning och uppsägning.</strong> Månadspaketen har tre månaders bindningstid. Därefter löper de med en månads uppsägningstid. Uppsägning görs skriftligt, till exempel via e-post.</li>
+      <li><strong>Annonsbudget.</strong> Annonsbudgeten ingår inte i priset. Den betalas direkt av dig till Meta, Google eller annan plattform. Vi ansvarar inte för plattformarnas beslut, till exempel avvisade annonser eller avstängda konton.</li>
+      <li><strong>Resultat.</strong> Vi gör vårt bästa och rapporterar öppet, men vi kan inte garantera ett visst antal kunder, förfrågningar eller en viss försäljning.</li>
+      <li><strong>Hemsidan är din.</strong> När hemsidan är betald äger du den färdiga sidan, domänen och det innehåll du har lämnat. Vi får visa arbetet i vår portfolio om vi inte har kommit överens om annat.</li>
+      <li><strong>Ditt material.</strong> Du ansvarar för att texter, bilder och logotyper som du lämnar till oss får användas och inte gör intrång i någon annans rättigheter.</li>
+      <li><strong>AI-start.</strong> Kostnader för AI-verktyg och andra licenser betalas av dig. Efter workshopen ansvarar du för hur företaget använder verktygen, och vi rekommenderar att alltid granska det som AI skriver innan det publiceras.</li>
+      <li><strong>Personuppgifter.</strong> Om vi behandlar personuppgifter för din räkning, till exempel i en AI-chatt eller ett kontaktformulär, tecknar vi ett personuppgiftsbiträdesavtal.</li>
+      <li><strong>Ansvar.</strong> Vårt samlade ansvar för ett uppdrag är begränsat till vad du har betalat för det under de senaste tre månaderna. Vi ansvarar inte för indirekta förluster, till exempel utebliven vinst.</li>
+    </ul>
 
     <h2>Externa länkar</h2>
     <p>Webbplatsen kan länka till andra sidor, till exempel Instagram och Spotify. Vi ansvarar inte för deras innehåll eller hantering av personuppgifter.</p>
@@ -124,21 +86,7 @@
     <h2>Kontakt</h2>
     <p>Frågor om villkoren? Mejla oss på <a href="mailto:zebastian@luceracollective.com">zebastian@luceracollective.com</a>.</p>
   </main>
-  <footer>© <span id="year"></span> Lucera Collective. Alla rättigheter förbehållna.</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-
-  <script>
-    (function () {
-      const body = document.body, btn = document.querySelector('.burger');
-      const setOpen = (open) => { body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Stäng menyn' : 'Öppna menyn'); };
-      btn.addEventListener('click', () => setOpen(!body.classList.contains('menu-open')));
-      document.querySelector('.menu-overlay').addEventListener('click', () => setOpen(false));
-      document.querySelectorAll('.drawer a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-      const bar = document.getElementById('nav');
-      const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 40);
-      window.addEventListener('scroll', onScroll); onScroll();
-    })();
-  </script>
+  <div data-lc-footer></div>
+  <script src="js/site.js"></script>
 </body>
 </html>

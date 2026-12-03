@@ -50,7 +50,7 @@
     .plan { position: relative; display: flex; flex-direction: column; padding: 24px 22px; border: 1px solid var(--lc-line); border-radius: 18px; background: rgba(19,17,15,.7); transition: transform .5s var(--lc-ease), border-color .4s; }
     .plan:hover { transform: translateY(-6px); border-color: rgba(226,166,80,.6); }
     .plan.featured { background: linear-gradient(160deg, #24190f, #110e0b 70%); border-color: rgba(226,166,80,.55); }
-    .plan .tag { position: absolute; top: -12px; left: 30px; background: var(--lc-gold); color: #140d06; font: 500 .66rem/1 var(--lc-sans); letter-spacing: .2em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; }
+    .plan .tag { position: absolute; top: -12px; left: 22px; background: var(--lc-gold); color: #140d06; font: 500 .72rem/1 var(--lc-sans); letter-spacing: .2em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; }
     .plan h3 { margin: 0; font: 500 1.3rem/1.1 var(--lc-display); }
     .plan .for { color: var(--lc-muted); font-size: .86rem; margin: 6px 0 14px; }
     .plan .price { font: 500 1.8rem/1 var(--lc-display); color: var(--lc-gold-hi); }
@@ -65,7 +65,7 @@
 
     .faq { max-width: 720px; margin: 0 auto 40px; }
     .faq details { border-bottom: 1px solid var(--lc-line); padding: 14px 0; }
-    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 500 1.02rem/1.35 var(--lc-display); }
+    .faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; min-height: 44px; justify-content: space-between; gap: 16px; font: 500 1.02rem/1.35 var(--lc-display); }
     .faq summary::after { content: '+'; color: var(--lc-gold); transition: transform .3s; } .faq details[open] summary::after { transform: rotate(45deg); }
     .faq p { margin: 12px 0 0; color: var(--lc-muted); }
 

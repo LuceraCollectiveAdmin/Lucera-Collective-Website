@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /konto.html
+
+Sitemap: https://luceracollective.com/sitemap.xml

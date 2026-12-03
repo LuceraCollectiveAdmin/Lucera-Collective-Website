@@ -61,7 +61,6 @@ const LC = {
         <input type="hidden" name="_subject" value="Ny förfrågan via luceracollective.com">
         <input type="hidden" name="_next" value="https://luceracollective.com/tack.html">
         <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="lc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label><span>Namn</span><input name="namn" required autocomplete="name"></label>
         <label><span>E-post</span><input type="email" name="email" required autocomplete="email"></label>
         <label><span>Företag <small>(valfritt)</small></span><input name="foretag" autocomplete="organization"></label>

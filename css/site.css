@@ -102,8 +102,8 @@ body.lc-menu-open .lc-menu li a { transform: none; }
 .lc-cursor-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--lc-gold-hi); }
 .lc-has-cursor .lc-cursor, .lc-has-cursor .lc-cursor-dot { opacity: 1; }
 .lc-cursor.is-hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(226,166,80,.12); border-color: var(--lc-gold); }
-.lc-cursor.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--lc-gold); border-color: var(--lc-gold); }
-.lc-cursor.is-label span { opacity: 1; }
+.lc-cursor.is-label { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(226,166,80,.12); border-color: var(--lc-gold); }
+.lc-cursor span { display: none; }
 .lc-cursor.is-down { transform: scale(.85); }
 
 /* ---------- Reveal-animationer ---------- */
